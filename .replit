@@ -1,0 +1,9 @@
+modules = ["haskell-ghc9.4"]
+run = "cabal run"
+
+[nix]
+channel = "stable-24_05"
+packages = ["cabal-install"]
+
+[deployment]
+run = ["sh", "-c", "cabal run"]

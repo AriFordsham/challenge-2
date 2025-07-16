@@ -20,12 +20,9 @@ main = forever $ do
   let result = parse parser "" input
   putStrLn $ either (("Error: " ++) . show) show result
 
+-- This handles whitespace parsing
 lexer :: TokenParser a
-lexer = 
-  makeTokenParser 
-    $ emptyDef
-      { opStart = oneOf "-+"
-      }
+lexer = makeTokenParser emptyDef
 
 parser :: Parser Int
 parser = buildExpressionParser table term
